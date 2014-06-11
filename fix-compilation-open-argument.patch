@@ -1,0 +1,11 @@
+--- iperf-3.0.3/src/iperf_api.c	2014-03-26 23:36:38.000000000 +0530
++++ iperf-3.0.3.patch/src/iperf_api.c	2014-06-09 23:31:46.183346802 +0530
+@@ -2215,7 +2215,7 @@ iperf_new_stream(struct iperf_test *test
+     sp->rcv = test->protocol->recv;
+ 
+     if (test->diskfile_name != (char*) 0) {
+-	sp->diskfile_fd = open(test->diskfile_name, test->sender ? O_RDONLY : (O_WRONLY|O_CREAT|O_TRUNC));
++	sp->diskfile_fd = open(test->diskfile_name, test->sender ? O_RDONLY : (O_WRONLY|O_CREAT|O_TRUNC), S_IRUSR|S_IWUSR);
+ 	if (sp->diskfile_fd == -1) {
+ 	    i_errno = IEFILE;
+             munmap(sp->buffer, sp->test->settings->blksize);

@@ -1,12 +1,13 @@
 Name:           iperf3
 Version:        3.0.3
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 Group:          Applications/Internet
 License:        BSD
 URL:            http://github.com/esnet/iperf
 Source0:        http://stats.es.net/software/iperf-%{version}.tar.gz
+Patch0:         fix-compilation-open-argument.patch
 BuildRoot:      %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 BuildRequires:  libuuid-devel
 
@@ -26,6 +27,7 @@ developing applications that use %{name}.
 
 %prep
 %setup -q -n iperf-%{version}
+%patch0 -p1
 
 %build
 %configure --disable-static
@@ -57,6 +59,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.so
 
 %changelog
+* Tue Jun 10 2014 Susant Sahani <ssahani@redhat.com> - 3.0.3-5
+- fix compilation BZ #1106803
+
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.0.3-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
 
