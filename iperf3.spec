@@ -1,6 +1,6 @@
 Name:           iperf3
-Version:        3.0.6
-Release:        2%{?dist}
+Version:        3.0.10
+Release:        1%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 Group:          Applications/Internet
@@ -57,6 +57,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.so
 
 %changelog
+* Sat Dec 20 2014 Susant Sahani <ssahani@redhat.com> 3.0.10-1
+- Update to 3.0.10
+
 * Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.0.6-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
 
@@ -110,9 +113,8 @@ rm -rf $RPM_BUILD_ROOT
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
 
 * Wed Apr 06 2011 G.Balaji <balajig81@gmail.com> 3.0b4-2
-- Changed the Spec name, removed static libs generation and devel 
+- Changed the Spec name, removed static libs generation and devel
 - package.
 
 * Sat Mar 26 2011 G.Balaji <balajig81@gmail.com> 3.0b4-1
 - Initial Version
-
