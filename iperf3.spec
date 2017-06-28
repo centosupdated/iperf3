@@ -1,5 +1,5 @@
 Name:           iperf3
-Version:        3.1.7
+Version:        3.2
 Release:        1%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
@@ -59,6 +59,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.so
 
 %changelog
+* Wed Jun 28 2017 Kevin Fenzi <kevin@scrye.com> - 3.2-1
+- Update to 3.2. Fixes bug #1465195
+
 * Wed Mar 08 2017 Kevin Fenzi <kevin@scrye.com> - 3.1.7-1
 - Update to 3.1.7. Fixes bug #1429901
 
