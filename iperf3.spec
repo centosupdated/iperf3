@@ -38,9 +38,6 @@ rm -rf $RPM_BUILD_ROOT
 mkdir -p %{buildroot}%{_mandir}/man1
 rm -f %{buildroot}%{_libdir}/libiperf.la
 
-%clean
-rm -rf $RPM_BUILD_ROOT
-
 %files
 %defattr(-,root,root,-)
 %doc README.md LICENSE RELEASE_NOTES
