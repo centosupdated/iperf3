@@ -1,5 +1,5 @@
 Name:           iperf3
-Version:        3.4
+Version:        3.5
 Release:        1%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
@@ -55,6 +55,9 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Sat Mar 03 2018 Kevin Fenzi <kevin@scrye.com> - 3.5-1
+- Update to 3.5. Fixes bug #1551166
+
 * Fri Feb 16 2018 Kevin Fenzi <kevin@scrye.com> - 3.4-1
 - Upgrade to 3.4. Fixes bug #1545468
 
