@@ -46,9 +46,6 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_bindir}/iperf3
 %{_libdir}/*.so.*
 
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig
-
 %files          devel
 %defattr(-,root,root,-)
 %{_includedir}/iperf_api.h
