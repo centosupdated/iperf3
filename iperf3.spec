@@ -39,7 +39,6 @@ mkdir -p %{buildroot}%{_mandir}/man1
 rm -f %{buildroot}%{_libdir}/libiperf.la
 
 %files
-%defattr(-,root,root,-)
 %doc README.md LICENSE RELEASE_NOTES
 %{_mandir}/man1/iperf3.1.gz
 %{_mandir}/man3/libiperf.3.gz
@@ -47,7 +46,6 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so.*
 
 %files          devel
-%defattr(-,root,root,-)
 %{_includedir}/iperf_api.h
 %{_libdir}/*.so
 
