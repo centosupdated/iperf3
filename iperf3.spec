@@ -1,6 +1,6 @@
 Name:           iperf3
 Version:        3.6
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 License:        BSD
@@ -49,6 +49,9 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
+
 * Fri Jul 20 2018 Kevin Fenzi <kevin@scrye.com> - 3.6-3
 - Fix FTBFS bug #1604377 by adding BuildRequires: gcc
 
