@@ -1,6 +1,6 @@
 Name:           iperf3
-Version:        3.6
-Release:        5%{?dist}
+Version:        3.7
+Release:        1%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 License:        BSD
@@ -39,7 +39,7 @@ mkdir -p %{buildroot}%{_mandir}/man1
 rm -f %{buildroot}%{_libdir}/libiperf.la
 
 %files
-%doc README.md LICENSE RELEASE_NOTES
+%doc README.md LICENSE RELNOTES.md
 %{_mandir}/man1/iperf3.1.gz
 %{_mandir}/man3/libiperf.3.gz
 %{_bindir}/iperf3
@@ -50,6 +50,9 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Sat Jun 22 2019 Kevin Fenzi <kevin@scrye.com> - 3.7-1
+- Update to 3.7. Fixes bug #1723020
+
 * Tue Feb 26 2019 Tomas Korbar <tkorbar@redhat.com> - 3.6-5
 - Add lksctp-tools-devel to BuildRequires
 - Fix bug #1647385
