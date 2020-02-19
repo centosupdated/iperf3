@@ -1,6 +1,6 @@
 Name:           iperf3
 Version:        3.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 License:        BSD
@@ -9,6 +9,7 @@ Source0:        http://downloads.es.net/pub/iperf/iperf-%{version}.tar.gz
 BuildRequires:  libuuid-devel
 BuildRequires:  gcc
 BuildRequires:  lksctp-tools-devel
+BuildRequires:  openssl-devel
 
 %description
 Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of
@@ -50,6 +51,9 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Wed Feb 19 2020 Michal Ruprich <mruprich@redhat.com> - 3.7-4
+- Add openssl-devel to BuildRequires to enable authentization of client
+
 * Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.7-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
