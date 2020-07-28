@@ -1,6 +1,6 @@
 Name:           iperf3
 Version:        3.5
-Release:        3%{?dist}
+Release:        6%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 Group:          Applications/Internet
@@ -8,8 +8,11 @@ License:        BSD
 URL:            http://github.com/esnet/iperf
 Source0:        http://downloads.es.net/pub/iperf/iperf-%{version}.tar.gz
 BuildRequires:  libuuid-devel git-core gcc make
+BuildRequires:  lksctp-tools-devel
+BuildRequires:  openssl-devel
 
-Patch0001:	0001-remove-sctp-from-manpage.patch
+Patch0002:	0002-udp-counters-manpage.patch
+Patch0003:	0003-covscan-sctp.patch
 
 %description
 Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of
@@ -57,6 +60,17 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Tue May 05 2020 Michal Ruprich <michalruprich@gmail.com> - 3.5-6
+- Related: #1665142 - Fixing a couple of covscan issues
+
+* Fri Mar 13 2020 Michal Ruprich <michalruprich@gmail.com> - 3.5-5
+- Related: #1665142 - Removing patch that deletes sctp from manpage
+
+* Mon Mar 09 2020 Michal Ruprich <mruprich@redhat.com> - 3.5-4
+- Resolves: #1665142 - [RFE] enable SCTP support in iperf3
+- Resolves: #1656429 - option --udp-counters-64bit shown in --help output but not in man page
+- Resolves: #1700497 - [RFE] enable SSL support in iperf3
+
 * Sun Dec 16 2018 Michal Ruprich <mruprich@redhat.com> - 3.5-3
 - Related: #1647413 - Removing nstreams and xbind from man since these are SCTP-related options
 
