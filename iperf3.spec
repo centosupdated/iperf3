@@ -10,6 +10,7 @@ BuildRequires:  libuuid-devel
 BuildRequires:  gcc
 BuildRequires:  lksctp-tools-devel
 BuildRequires:  openssl-devel
+BuildRequires: make
 
 %description
 Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of
