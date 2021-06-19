@@ -1,6 +1,6 @@
 Name:           iperf3
-Version:        3.9
-Release:        6%{?dist}
+Version:        3.10.1
+Release:        1%{?dist}
 Summary:        Measurement tool for TCP/UDP bandwidth performance
 
 License:        BSD
@@ -52,6 +52,9 @@ rm -f %{buildroot}%{_libdir}/libiperf.la
 %{_libdir}/*.so
 
 %changelog
+* Sat Jun 19 2021 Kevin Fenzi <kevin@scrye.com> - 3.10.1-1
+- Update to 3.10.1. Fixes rhbz#1965275
+
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.9-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
