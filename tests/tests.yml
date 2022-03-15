@@ -8,4 +8,5 @@
       required_packages:
         - iperf3
         - python3
+        - python3-psutil
         - net-tools
