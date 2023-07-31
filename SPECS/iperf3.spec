@@ -1,12 +1,15 @@
 Name:	iperf3
 Version: 3.1.7
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Measurement tool for TCP/UDP bandwidth performance
 
 Group:	 Applications/Internet	
 License: BSD	
 URL:	 http://downloads.es.net/pub/iperf/
 Source0: http://downloads.es.net/pub/iperf/iperf-%{version}.tar.gz
+
+# https://github.com/esnet/iperf/commit/0ef151550d96cc4460f98832df84b4a1e87c65e9
+Patch0001:	0001-cve-2023-38403.patch
 
 %description
 Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of
@@ -24,6 +27,7 @@ developing applications that use %{name}.
 
 %prep
 %setup -q -n iperf-%{version}
+%autopatch -p1
 
 %build
 %configure
@@ -50,6 +54,10 @@ rm -f ${RPM_BUILD_ROOT}%{_libdir}/libiperf.a
 %{_libdir}/*.so
 
 %changelog
+* Tue Jul 25 2023 Stepan Broz <sbroz@redhat.com> - 3.1.7-3
+- Resolves: #2224558 - iperf3: memory allocation hazard and crash
+  (CVE-2023-38403)
+
 * Fri Mar 10 2017 Michal Ruprich - 3.1.7-2
 - Related: #913329 - [RFE] include iperf3 in RHEL 7
                    - adding requires to spec file for devel package
